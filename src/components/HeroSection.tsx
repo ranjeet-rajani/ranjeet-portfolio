@@ -3,6 +3,7 @@ import { Download, Printer, Mail, Phone, Calendar, MapPin, Briefcase, Check, Cop
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { recordCtaClick } from '../utils/analyticsTracker';
 import { getSocialLinks, SocialLinks } from '../utils/socialsManager';
+import { handleResumeDownloadClick } from '../utils/resumeDownload';
 
 interface HeroSectionProps {
   avatarUrl: string;
@@ -130,7 +131,16 @@ export default function HeroSection({
               <a
                 href="/Ranjeet_Kumar_Rajani_Resume.pdf"
                 download="Ranjeet_Kumar_Rajani_Resume.pdf"
-                onClick={() => recordCtaClick('resume', 'Direct PDF Download (Hero)')}
+                onClick={(e) => {
+                  recordCtaClick('resume', 'Direct PDF Download (Hero)');
+                  handleResumeDownloadClick(e, (ok) => {
+                    if (ok) {
+                      onShowToast('Resume PDF downloaded!');
+                    } else {
+                      onShowToast('Could not download PDF. Please try Preview / Print.');
+                    }
+                  });
+                }}
                 id="hero-download-resume-btn"
                 className="px-5 py-2.5 text-xs sm:text-sm font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded shadow-[0_0_24px_rgba(37,99,235,0.4)] transition-all flex items-center gap-2 active:scale-[0.98] cursor-pointer"
               >

@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react';
-import { ArrowUp, Linkedin, Github, Download } from 'lucide-react';
+import { ArrowUp, Linkedin, Github } from 'lucide-react';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { getSocialLinks, SocialLinks } from '../utils/socialsManager';
 import { recordCtaClick } from '../utils/analyticsTracker';
@@ -32,24 +32,12 @@ export default function Footer() {
               {PERSONAL_INFO.name}
             </span>
             <span className="text-[#8d90a0] text-[11px] mt-0.5">
-              Commercial & Business Analyst | Pharmaceutical Commercial Operations Leader
+              Business & Data Analytics | Sales Operations & Commercial Analytics | Power BI, SQL, AI | CRM/SFA | Pharmaceutical
             </span>
           </div>
 
-          {/* Social Profiles Center/Right & Direct Resume Download */}
+          {/* Social Profiles Center/Right */}
           <div className="flex flex-wrap items-center gap-2" id="footer-social-links">
-            <a
-              href="/Ranjeet_Kumar_Rajani_Resume.pdf"
-              download="Ranjeet_Kumar_Rajani_Resume.pdf"
-              onClick={() => recordCtaClick('resume', 'Footer: Direct PDF Download')}
-              id="footer-download-resume-btn"
-              className="flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#2563eb] hover:bg-[#1d4ed8] text-white transition-all text-[11px] font-semibold shadow-sm cursor-pointer"
-              title="Download official resume PDF"
-            >
-              <Download className="w-3.5 h-3.5" />
-              <span>Download Resume</span>
-            </a>
-
             <a
               href={socials.linkedin}
               target="_blank"

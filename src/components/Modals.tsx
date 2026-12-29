@@ -3,7 +3,7 @@ import { X, Download, Printer, Copy, Check, Calendar, Clock, ExternalLink, Camer
 import { PERSONAL_INFO, EXPERIENCES, SKILL_PILLARS, EDUCATION, PORTRAIT_PRESETS } from '../data/portfolioData';
 import { ProjectItem, KpiMetric } from '../types';
 import { recordCtaClick } from '../utils/analyticsTracker';
-import { downloadResumePdf } from '../utils/generateResumePdf';
+import { handleResumeDownloadClick } from '../utils/resumeDownload';
 
 interface ResumeModalProps {
   isOpen: boolean;
@@ -14,9 +14,15 @@ interface ResumeModalProps {
 export function ResumeModal({ isOpen, onClose, onShowToast }: ResumeModalProps) {
   if (!isOpen) return null;
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = (e: React.MouseEvent<HTMLAnchorElement>) => {
     recordCtaClick('resume', 'Downloaded PDF Resume');
-    onShowToast('Resume PDF downloaded successfully!');
+    handleResumeDownloadClick(e, (ok) => {
+      if (ok) {
+        onShowToast('Resume PDF downloaded successfully!');
+      } else {
+        onShowToast('Could not download PDF. Please try Print / PDF.');
+      }
+    });
   };
 
   const handlePrint = () => {
@@ -101,10 +107,10 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
               RANJEET KUMAR RAJANI
             </h1>
             <p className="text-xs sm:text-sm font-semibold text-[#c3c6d7]">
-              Commercial & Sales Analytics | Pharma Commercial Operations | Business Intelligence
+              Business & Data Analytics | Sales Operations & Commercial Analytics | Power BI, SQL, AI | CRM/SFA | Pharmaceutical
             </p>
             <div className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs text-[#8d90a0]">
-              <span>Fairfield, IA</span>
+              <span>United States</span>
               <span>•</span>
               <a href="tel:+16412339348" className="hover:text-white transition-colors">+1 (641) 233-9348</a>
               <span>•</span>
@@ -140,35 +146,52 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
               PROFESSIONAL SUMMARY
             </h2>
             <p className="text-xs sm:text-[13px] text-[#c3c6d7] leading-relaxed">
-              Commercial leader with 15+ years running sales teams, territories, and revenue performance at leading companies in Pakistan. Now pairing that frontline commercial judgment with a modern analytics toolkit - Power BI, SQL, R, and AI-assisted workflows - and an MBA in ERP & SAP at Maharishi International University (Fairfield, Iowa) to turn commercial data into decisions that grow revenue. Directed 40+ person field forces, delivered a 450% segment revenue turnaround, and traced a $4.34M revenue shortfall to its root causes using a 45-measure Power BI model.
+              Commercial analytics professional with 15+ years turning pharmaceutical sales data into decisions that grow revenue. Builds Power BI and SQL reporting, targeting analysis, forecasting, and KPI dashboards for target setting and field resource allocation. MBA candidate with US Business Operations Analyst Internship experience in revenue operations, workforce analytics, and reporting controls, combining frontline commercial leadership with hands-on sales analytics and business intelligence.
             </p>
           </div>
 
-          {/* Core Competencies */}
+          {/* Key Achievements */}
           <div className="resume-section">
             <h2 className="text-xs font-mono font-bold tracking-widest text-[#7bd0ff] uppercase pb-1 border-b border-[#334155]/60 mb-2.5 resume-section-title">
-              CORE COMPETENCIES
+              KEY ACHIEVEMENTS
+            </h2>
+            <ul className="space-y-1.5 text-xs sm:text-[13px] text-[#c3c6d7] list-disc list-inside">
+              <li>Traced $1.31M (30%) of a $4.34M revenue shortfall to inventory stockouts through root-cause analysis across 20 territories, each mapped to an accountable function.</li>
+              <li>Delivered a 450% revenue turnaround in an underperforming Hepatology territory using dashboard-based diagnostics and expanded HCP coverage.</li>
+              <li>Directed a 40-person field force to 116% of annual quota in 2022 and 2023 through variance analysis and territory reallocation.</li>
+              <li>Sustained 100%+ quota attainment throughout my commercial journey, across territory, area, and zonal leadership roles.</li>
+            </ul>
+          </div>
+
+          {/* Areas of Expertise */}
+          <div className="resume-section">
+            <h2 className="text-xs font-mono font-bold tracking-widest text-[#7bd0ff] uppercase pb-1 border-b border-[#334155]/60 mb-2.5 resume-section-title">
+              AREAS OF EXPERTISE
             </h2>
             <div className="space-y-2 text-xs sm:text-[13px] text-[#c3c6d7]">
               <div>
-                <span className="font-bold text-white">Commercial & Sales Analytics: </span>
-                <span>Sales-vs-Target Performance Management, KPI Reporting & Dashboards, Revenue & Territory Analysis, Sales Forecasting, Quota Attainment Analysis, Customer Targeting & Segmentation</span>
+                <span className="font-bold text-white">Commercial Analytics & Reporting: </span>
+                <span>Power BI (DAX, star schema), SQL, KPI dashboards, variance and root-cause analysis</span>
               </div>
               <div>
-                <span className="font-bold text-white">Data & Business Intelligence: </span>
-                <span>Power BI (DAX, Power Query, Star Schema Modeling), SQL, R (Tidyverse), Advanced Excel (PivotTables, KPI Dashboards), Data Cleaning & Visualization</span>
+                <span className="font-bold text-white">Sales Operations: </span>
+                <span>Customer targeting and segmentation, territory planning and alignment, quota and target setting, sales forecasting</span>
               </div>
               <div>
-                <span className="font-bold text-white">AI & Process Acceleration: </span>
-                <span>AI-assisted analytics workflows - accelerating dashboard development, data validation, and insight documentation; applying AI to speed commercial reporting, root-cause analysis, and decision-making</span>
+                <span className="font-bold text-white">CRM & Data Quality: </span>
+                <span>MRep CRM/SFA - call reporting, territory management, distribution tracking, data audits and reconciliation</span>
               </div>
               <div>
-                <span className="font-bold text-white">Commercial Operations: </span>
-                <span>CRM / SFA (MRep, Azure cloud-hosted) - Call Reporting, Territory Management, Distribution Tracking; Patient Support Programs; Cross-Functional Collaboration (Medical, Marketing, Supply Chain); Stakeholder Reporting; Hospital Tenders & Formularies</span>
+                <span className="font-bold text-white">Business Intelligence: </span>
+                <span>Advanced Excel (PivotTables, KPI dashboards), R (foundational), data cleaning and visualization</span>
               </div>
               <div>
-                <span className="font-bold text-white">ERP & Leadership (supporting): </span>
-                <span>SAP S/4HANA (FI/CO, MM, PP), Procure-to-Pay Configuration, Business Process Mapping; Team Leadership (40+), Training & Coaching</span>
+                <span className="font-bold text-white">Revenue & Business Operations: </span>
+                <span>ASC 606 revenue recognition, deferred revenue, workforce and PTO analytics, payroll controls, data reconciliation</span>
+              </div>
+              <div>
+                <span className="font-bold text-white">Commercial Leadership: </span>
+                <span>Led 40+ person field forces; coaching and training; cross-functional partnership with medical, marketing, and supply chain</span>
               </div>
             </div>
           </div>
@@ -179,24 +202,38 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
               PROFESSIONAL EXPERIENCE
             </h2>
             <div className="space-y-5">
-              {/* Ferozsons 1 */}
+              {/* Vanguard Resource Group */}
               <div className="space-y-1.5">
                 <div className="flex justify-between items-baseline flex-wrap">
                   <h3 className="text-xs sm:text-sm font-bold text-white">
-                    Ferozsons Laboratories Ltd. | Karachi, Pakistan
+                    Vanguard Resource Group, Inc. | Fairfield, IA
                   </h3>
                 </div>
-                <p className="text-[11px] italic text-[#8d90a0]">
-                  Leading Pakistani pharmaceutical manufacturer specializing in gastroenterology and hepatology therapeutics
-                </p>
                 <div className="flex justify-between items-baseline flex-wrap text-xs">
-                  <span className="font-semibold text-white">Regional Patients Support Manager</span>
+                  <span className="font-semibold text-white">Business Operations Analyst Intern</span>
+                  <span className="text-[#7bd0ff] font-mono text-[11px]">Aug 2026 - Dec 2026</span>
+                </div>
+                <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
+                  <li>Built revenue visibility for 2,939 contract lines, measured by recognized vs deferred revenue by month and product, by creating a formula-driven ASC 606 daily ratable model with reconciliation controls.</li>
+                  <li>Improved workforce liability reporting for 149-154 employees, measured by accrual roll-forwards and exception flags, by modeling PTO caps and policy rules in Excel.</li>
+                  <li>Strengthened payroll accuracy, measured by balanced gross-to-net outputs and journal-ready entries, by building validation checks from timesheet inputs to employee paystubs.</li>
+                </ul>
+              </div>
+
+              {/* Ferozsons 1 */}
+              <div className="space-y-1.5 pt-1">
+                <div className="flex justify-between items-baseline flex-wrap">
+                  <h3 className="text-xs sm:text-sm font-bold text-white">
+                    Ferozsons Laboratories Limited | Karachi, Pakistan
+                  </h3>
+                </div>
+                <div className="flex justify-between items-baseline flex-wrap text-xs">
+                  <span className="font-semibold text-white">Regional Patients Support Manager (Regional Head)</span>
                   <span className="text-[#7bd0ff] font-mono text-[11px]">Jul 2024 - Oct 2024</span>
                 </div>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Built weekly Excel KPI dashboards tracking revenue-vs-target, stock availability, and territory coverage to guide data-driven resource allocation across the regional portfolio.</li>
-                  <li>Directed a team of Zonal Sales Managers, aligning field execution and reporting with revenue targets and compliance standards.</li>
-                  <li>Oversaw MRep call reporting and territory data across the regional portfolio, ensuring consistent KPI tracking and data quality across zones ahead of leadership reviews.</li>
+                  <li>Improved regional performance visibility through weekly revenue-vs-target and territory coverage tracking, by building Excel KPI dashboards to guide resource allocation.</li>
+                  <li>Strengthened field execution across two districts through aligned revenue targets and MRep data quality, by directing Zonal Sales Managers and standardizing call reporting.</li>
                 </ul>
               </div>
 
@@ -204,7 +241,7 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
               <div className="space-y-1.5 pt-1">
                 <div className="flex justify-between items-baseline flex-wrap">
                   <h3 className="text-xs sm:text-sm font-bold text-white">
-                    Ferozsons Laboratories Ltd. | Karachi, Pakistan
+                    Ferozsons Laboratories Limited | Karachi, Pakistan
                   </h3>
                 </div>
                 <div className="flex justify-between items-baseline flex-wrap text-xs">
@@ -212,8 +249,8 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                   <span className="text-[#7bd0ff] font-mono text-[11px]">Aug 2023 - Jul 2024</span>
                 </div>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Audited sales-vs-target, forecast, and distribution data through the MRep CRM platform, turning reports into Power BI and Excel presentations that guided resource allocation and beat quarterly revenue targets.</li>
-                  <li>Partnered with medical, marketing, and supply chain teams, using product-availability data to eliminate stockouts; analyzed competitor and prescription data monthly to protect key-account share.</li>
+                  <li>Exceeded quarterly targets through sales-vs-target and distribution performance, by auditing MRep CRM data and converting it into Power BI and Excel decision reports.</li>
+                  <li>Protected key-account share through monthly competitor and prescription analysis, by partnering with medical, marketing, and supply chain teams to eliminate stockouts.</li>
                 </ul>
               </div>
 
@@ -221,7 +258,7 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
               <div className="space-y-1.5 pt-1">
                 <div className="flex justify-between items-baseline flex-wrap">
                   <h3 className="text-xs sm:text-sm font-bold text-white">
-                    Ferozsons Laboratories Ltd. | Karachi, Pakistan
+                    Ferozsons Laboratories Limited | Karachi, Pakistan
                   </h3>
                 </div>
                 <div className="flex justify-between items-baseline flex-wrap text-xs">
@@ -229,10 +266,8 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                   <span className="text-[#7bd0ff] font-mono text-[11px]">Feb 2022 - Aug 2023</span>
                 </div>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Directed a 40-person field sales force, reallocating effort across territories using MRep performance data - exceeded annual quota at 116% in both 2022 and 2023.</li>
-                  <li>Built a territory performance tracker across 30+ healthcare institutions, expanding regional coverage by 25%.</li>
-                  <li>Led the national launch of Prulevity (Prucalopride), prioritizing high-potential accounts through account and territory analysis to capture 40% market share within 12 months.</li>
-                  <li>Implemented a client satisfaction scoring system, lifting customer retention scores by 20%.</li>
+                  <li>Reached 116% of annual quota in 2022 and 2023 by directing a 40-person field force and reallocating effort using MRep performance data.</li>
+                  <li>Captured 40% market share within 12 months through Prulevity launch performance, by prioritizing high-potential accounts through targeting analysis.</li>
                 </ul>
               </div>
 
@@ -243,18 +278,13 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                     CCL Pharmaceuticals | Karachi, Pakistan
                   </h3>
                 </div>
-                <p className="text-[11px] italic text-[#8d90a0]">
-                  Pakistani pharmaceutical company known for its hepatology and gastroenterology product portfolio
-                </p>
                 <div className="flex justify-between items-baseline flex-wrap text-xs">
-                  <span className="font-semibold text-white">Sales Manager - Speciality Therapeutics</span>
+                  <span className="font-semibold text-white">Sales Manager</span>
                   <span className="text-[#7bd0ff] font-mono text-[11px]">Feb 2018 - Feb 2021</span>
                 </div>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Delivered a 450% revenue turnaround in the Hepatology segment in Year 1 by diagnosing an underperforming territory through dashboard reporting, then expanding HCP coverage and call quality; led a 12-person team across Sindh and Baluchistan.</li>
-                  <li>Sustained 175% and 150% year-over-year growth in Gastroenterology in Years 2 and 3 through ongoing territory performance tracking.</li>
-                  <li>Designed a monthly SKU-level performance dashboard across four cities, cutting issue-detection time by two weeks.</li>
-                  <li>Delivered monthly Best Practices in Sales & Service (BPSS) training, upskilling 12 representatives in consultative selling, CRM/call-reporting data usage, and sales-vs-target tracking.</li>
+                  <li>Delivered 450% Hepatology growth in Year 1 across Sindh and Baluchistan by diagnosing weak territories through dashboard reporting and leading a 12-person team.</li>
+                  <li>Cut issue-detection time by two weeks through monthly SKU performance across four cities, by designing a dashboard that sustained 175% and 150% year-over-year Gastroenterology growth.</li>
                 </ul>
               </div>
 
@@ -265,16 +295,13 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                     Getz Pharma | Karachi, Pakistan
                   </h3>
                 </div>
-                <p className="text-[11px] italic text-[#8d90a0]">
-                  Pakistan's leading pharmaceutical company, with a strong specialty care and cardiology portfolio
-                </p>
                 <div className="flex justify-between items-baseline flex-wrap text-xs">
-                  <span className="font-semibold text-white">Area Sales Manager - Key Institutional Accounts</span>
+                  <span className="font-semibold text-white">Area Sales Manager</span>
                   <span className="text-[#7bd0ff] font-mono text-[11px]">Jan 2013 - Feb 2018</span>
                 </div>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Led 5 Territory Managers across premier institutions (Aga Khan University Hospital, NICVD, JPMC), growing market share by 20% through account and tender data analysis.</li>
-                  <li>Secured multi-year government hospital tenders through quarterly territory data analysis; lifted team productivity 30% with weekly KPI reviews and structured coaching.</li>
+                  <li>Grew market share 20% through premier institution performance, by leading 5 Territory Managers through account and tender data analysis.</li>
+                  <li>Lifted team productivity 30% through KPI review outcomes, by securing multi-year government hospital tenders and coaching through quarterly territory data analysis.</li>
                 </ul>
               </div>
             </div>
@@ -288,31 +315,28 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
             <div className="space-y-4">
               <div className="space-y-1">
                 <h3 className="text-xs sm:text-sm font-bold text-white">
-                  Pharma Commercial Analytics Command Center - Power BI, DAX, SQL, Star Schema (2026)
+                  Commercial Analytics Command Center - Power BI, DAX, SQL, Star Schema (2026)
                 </h3>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Built a 7-page Power BI report on a 9-table star schema (4 fact tables, 5 dimensions) spanning 24 months, 20 territories, 128 healthcare accounts, and 6 brands, with 45 DAX measures reconciled line-by-line to source data.</li>
-                  <li>Traced 30% of a $4.34M revenue shortfall ($1.31M) to inventory stockouts rather than sales execution, classifying all 20 territories by root cause - supply, competitive, or execution - each mapped to an accountable function; built a month-index key enabling month-over-month and rolling analysis.</li>
-                  <li>Accelerated delivery with AI-assisted workflows across DAX development, data validation, and documentation - from raw data to business decisions, faster.</li>
+                  <li>Traced $1.31M of a $4.34M revenue shortfall through 30% root-cause attribution, by building a 7-page Power BI report on a 9-table star schema with 45 DAX measures.</li>
                 </ul>
               </div>
 
               <div className="space-y-1">
                 <h3 className="text-xs sm:text-sm font-bold text-white">
-                  Cyclistic Bikeshare Capstone, Google Data Analytics - R, Tidyverse (2026)
+                  Cyclistic Bikeshare Capstone - Google Data Analytics, R (2026)
                 </h3>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Cleaned and analyzed 4.3M+ trip records in R, applying documented rules to remove zero-duration and over-24-hour rides; found casual riders average 22.8-minute rides vs. 12.1 for members, with 8x seasonal variation against under 3x for members.</li>
-                  <li>Delivered five ggplot2 visualizations and three data-backed marketing recommendations, including seasonal membership promotions and e-bike incentives.</li>
+                  <li>Delivered five visualizations and three recommendations through analysis of 4.3M+ trip records, by applying R statistical analysis with documented data-cleaning rules.</li>
                 </ul>
               </div>
 
               <div className="space-y-1">
                 <h3 className="text-xs sm:text-sm font-bold text-white">
-                  SAP S/4HANA Procure-to-Pay Implementation - SAP MM, FI/CO, IDES Sandbox (2026)
+                  SAP S/4HANA Procure-to-Pay Implementation - SAP MM, FI/CO, MBA Coursework (2026)
                 </h3>
                 <ul className="space-y-1 text-xs text-[#c3c6d7] list-disc list-inside">
-                  <li>Configured end-to-end procure-to-pay in the IDES sandbox (purchase requisition through vendor payment and GL posting); redesigned approvals to cut simulated procurement cycle time by 18%.</li>
+                  <li>Cut simulated procurement cycle time by 18% through approval process performance, by configuring SAP S/4HANA procure-to-pay in the IDES sandbox.</li>
                 </ul>
               </div>
             </div>
@@ -329,7 +353,11 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                 <span className="text-[#c3c6d7]"> - Maharishi International University, Fairfield, IA (Feb 2026 - Oct 2028)</span>
               </div>
               <div>
-                <span className="font-bold text-white">MA Economics (2009); BSc (2003)</span>
+                <span className="font-bold text-white">MA Economics (2009)</span>
+                <span className="text-[#c3c6d7]"> - Shah Abdul Latif University, Pakistan</span>
+              </div>
+              <div>
+                <span className="font-bold text-white">BSc (2003)</span>
                 <span className="text-[#c3c6d7]"> - Shah Abdul Latif University, Pakistan</span>
               </div>
             </div>
@@ -350,7 +378,7 @@ ${EDUCATION.map((ed) => `${ed.degree} - ${ed.institution}\n${ed.description}`).j
                 >
                   Google Data Analytics Professional Certificate
                 </a>{' '}
-                - SQL, R, Tableau, Data Cleaning & Visualization (2026)
+                - SQL, R, Data Cleaning & Visualization (2026)
               </li>
               <li>Sales Management Development Program (Part I & II), TSF (2024)</li>
               <li>Advanced Pharmaceutical Selling Skills, Ferozsons (2023)</li>

@@ -3,14 +3,14 @@ import { KpiMetric, ProjectItem, ExperienceItem, SkillPillar, EducationItem } fr
 export const PERSONAL_INFO = {
   name: "Ranjeet Kumar Rajani",
   initials: "RKR",
-  title: "Commercial & Sales Analytics • Pharma Commercial Operations • Business Intelligence",
+  title: "Business & Data Analytics | Sales Operations & Commercial Analytics | Power BI, SQL, AI | CRM/SFA | Pharmaceutical",
   tagline: "COMMERCIAL & ANALYTICS",
-  bio: "Commercial leader with 15+ years driving high-velocity sales growth, regional field force operations, and territory strategy and field force effectiveness across Pakistan's leading companies. Translates deep commercial domain expertise into analytics using Power BI, SQL, R, and SAP S/4HANA to uncover bottom-line revenue opportunities - including uncovering an unfulfilled $1.31M regional stockout gap through Star Schema BI modeling and spearheading a +450% therapeutic portfolio turnaround. Currently an MBA candidate in Enterprise Resource Planning (ERP) & SAP at Maharishi International University in Fairfield, Iowa.",
+  bio: "Commercial analytics professional with 15+ years turning pharmaceutical sales data into decisions that grow revenue. Builds Power BI and SQL reporting, targeting analysis, forecasting, and KPI dashboards for target setting and field resource allocation. MBA candidate with US Business Operations Analyst Internship experience in revenue operations, workforce analytics, and reporting controls, combining frontline commercial leadership with hands-on sales analytics and business intelligence.",
   email: "ranjeetkumarrajanii@gmail.com",
   phone: "+1 641-233-9348",
   location: "Fairfield, IA, USA",
   statusBanner: "",
-  domains: "Commercial & Sales Analytics • Pharma Commercial Operations • Business Intelligence",
+  domains: "Business & Data Analytics | Sales Operations & Commercial Analytics | Power BI, SQL, AI | CRM/SFA | Pharmaceutical",
   workAuthorization: "",
   avatarUrl: "/ranjeet-headshot.jpg",
   socials: {
@@ -127,17 +127,17 @@ export const KPI_METRICS: KpiMetric[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     id: "pharma-bi",
-    title: "Pharma Commercial Analytics Command Center",
+    title: "Commercial Analytics Command Center",
     categoryTag: "COMMERCIAL INTELLIGENCE",
     platformBadge: "Power BI",
     categoryType: "powerbi",
     highlightLabel: "-18.4% Variance Identified",
     highlightMetric: "Territory Velocity Index (20 Territories)",
-    techStack: ["Power BI", "DAX (45 Measures)", "Star Schema (9 Tables)", "SQL", "Supply Chain BI"],
+    techStack: ["Power BI", "DAX", "SQL", "Star Schema", "2026"],
     bullets: [
-      "Reconciled a 7-page commercial report combining target quotas, distributor billing, and inventory velocity across regional depots.",
-      "Traced 30% of a $4.34M revenue shortfall ($1.31M) to inventory stockouts rather than sales execution across 20 territories (128 healthcare accounts, 6 brands).",
-      "Engineered custom continuous month-index indexing keys in Power Query to eliminate calendar gaps in MoM calculations."
+      "Traced $1.31M of a $4.34M shortfall (30% root-cause attribution) with a 7-page report, 9-table star schema, and 45 DAX measures.",
+      "Classified 20 territories (128 healthcare accounts, 6 brands) by root cause - supply, competitive, or execution - each mapped to an accountable function.",
+      "Engineered continuous month-index keys in Power Query to enable month-over-month and rolling analysis reconciled line-by-line to source data."
     ],
     githubUrl: "https://github.com/ranjeet-rajani/pharma-commercial-analytics-command-center",
     caseStudyAvailable: true,
@@ -175,17 +175,17 @@ IF(
   },
   {
     id: "cyclistic",
-    title: "Cyclistic Bikeshare Behavioral Study",
+    title: "Cyclistic Bikeshare Capstone",
     categoryTag: "BEHAVIORAL ANALYTICS",
     platformBadge: "Google Capstone",
     categoryType: "powerbi",
     highlightLabel: "1.9x Variance",
     highlightMetric: "Ride Duration Comparison (Mins)",
-    techStack: ["R Programming", "Tidyverse", "ggplot2", "Data Analysis", "Data Cleaning"],
+    techStack: ["Google Data Analytics", "R", "Tidyverse", "ggplot2", "2026"],
     bullets: [
-      "Cleaned, deduplicated, and normalized 4.3M+ raw ride records using high-efficiency R scripts and vector operations.",
-      "Isolated consumer leisure usage patterns showing casual riders average 22.8 minutes vs 12.1 minutes for members (1.9x variance) with an 8x summer surge vs stable commute members.",
-      "Formulated 3 segmented conversion campaigns targeting weekend casual riders at peak lakefront stations."
+      "Delivered 5 visualizations and 3 recommendations from 4.3M+ trip records using R statistical analysis.",
+      "Applied documented data-cleaning rules to remove zero-duration and over-24-hour ride anomalies across 12 monthly datasets.",
+      "Isolated consumer leisure usage patterns showing casual riders average 22.8 minutes vs 12.1 minutes for members (1.9x variance) with an 8x summer surge."
     ],
     githubUrl: "https://github.com/ranjeet-rajani/cyclistic-bike-share-analysis",
     caseStudyAvailable: true,
@@ -225,16 +225,16 @@ clean_rides <- raw_data %>%
   },
   {
     id: "sap-p2p",
-    title: "SAP S/4HANA Procure-to-Pay (P2P) Implementation",
+    title: "SAP S/4HANA Procure-to-Pay Implementation",
     categoryTag: "ENTERPRISE ERP ARCHITECTURE",
     platformBadge: "SAP S/4HANA",
     categoryType: "sap",
     highlightLabel: "Simulation Verified",
     highlightMetric: "Configured P2P Milestone Flow",
-    techStack: ["SAP S/4HANA", "SAP MM Module", "SAP FI/CO Integration", "Workflow BPR", "Master Data Mgmt"],
+    techStack: ["SAP MM", "FI/CO", "IDES Sandbox", "Workflow BPR", "2026"],
     bullets: [
-      "Configured complete end-to-end P2P document chain from Purchase Requisitions (ME51N) to Goods Receipts (MIGO) and General Ledger postings.",
-      "Streamlined approval trees to eliminate a 3-step redundant sign-off bottleneck, shrinking end-to-end simulated procurement turnaround by 18%.",
+      "Cut simulated procurement cycle time by 18% through approval process optimization in the IDES sandbox.",
+      "Configured complete end-to-end P2P document chain from Purchase Requisitions (ME51N) to Goods Receipts (MIGO), Invoice Verification (MIRO), and General Ledger postings.",
       "Ensured master data integrity across vendor evaluation models, material master fields, and automatic account assignment rules."
     ],
     githubUrl: "https://github.com/ranjeet-rajani",
@@ -268,42 +268,52 @@ clean_rides <- raw_data %>%
 
 export const EXPERIENCES: ExperienceItem[] = [
   {
+    id: "vanguard-intern",
+    period: "Aug 2026 - Dec 2026",
+    duration: "5 MOS",
+    company: "Vanguard Resource Group, Inc. | Fairfield, IA",
+    role: "Business Operations Analyst Intern",
+    badges: ["ASC 606 Model", "2,939 Contract Lines", "149-154 Employees"],
+    bullets: [
+      "Built revenue visibility for 2,939 contract lines using a formula-driven ASC 606 daily ratable model with reconciliation controls.",
+      "Improved workforce liability reporting for 149-154 employees by modeling PTO caps and policy rules in Excel.",
+      "Strengthened payroll accuracy with balanced gross-to-net outputs and validation checks from timesheets to paystubs."
+    ]
+  },
+  {
     id: "ferozsons-regional",
     period: "Jul 2024 - Oct 2024",
     duration: "4 MOS",
-    company: "Ferozsons Laboratories Ltd. | Karachi, Pakistan",
-    role: "Regional Patients Support Manager",
+    company: "Ferozsons Laboratories Limited | Karachi, Pakistan",
+    role: "Regional Patients Support Manager (Regional Head)",
     badges: ["Excel KPI Dashboards", "Resource Allocation", "Team Leadership"],
     bullets: [
-      "Built weekly Excel KPI dashboards tracking revenue-vs-target, stock availability, and territory coverage to guide data-driven resource allocation across the regional portfolio.",
-      "Directed a team of Zonal Sales Managers, aligning field execution and reporting with revenue targets and compliance standards.",
-      "Oversaw MRep call reporting and territory data across the regional portfolio, ensuring consistent KPI tracking and data quality across zones ahead of leadership reviews."
+      "Improved regional performance visibility through weekly revenue-vs-target and territory coverage tracking, by building Excel KPI dashboards to guide resource allocation.",
+      "Strengthened field execution across two districts through aligned revenue targets and MRep data quality, by directing Zonal Sales Managers and standardizing call reporting."
     ]
   },
   {
     id: "ferozsons-sr-zonal",
     period: "Aug 2023 - Jul 2024",
     duration: "1 YEAR",
-    company: "Ferozsons Laboratories Ltd. | Karachi, Pakistan",
+    company: "Ferozsons Laboratories Limited | Karachi, Pakistan",
     role: "Senior Zonal Sales Manager",
     badges: ["Power BI & Excel", "MRep Platform", "Key Account Share"],
     bullets: [
-      "Audited sales-vs-target, forecast, and distribution data through the MRep CRM platform, turning reports into Power BI and Excel presentations that guided resource allocation and beat quarterly revenue targets.",
-      "Partnered with medical, marketing, and supply chain teams, using product-availability data to eliminate stockouts; analyzed competitor and prescription data monthly to protect key-account share."
+      "Exceeded quarterly targets through sales-vs-target and distribution performance, by auditing MRep CRM data and converting it into Power BI and Excel decision reports.",
+      "Protected key-account share through monthly competitor and prescription analysis, by partnering with medical, marketing, and supply chain teams to eliminate stockouts."
     ]
   },
   {
     id: "ferozsons-zonal",
     period: "Feb 2022 - Aug 2023",
     duration: "1.5 YEARS",
-    company: "Ferozsons Laboratories Ltd. | Karachi, Pakistan",
+    company: "Ferozsons Laboratories Limited | Karachi, Pakistan",
     role: "Zonal Sales Manager",
     badges: ["116% Quota Achieved", "40-Person Field Force", "Prulevity Launch"],
     bullets: [
-      "Directed a 40-person field sales force, reallocating effort across territories using MRep performance data - exceeded annual quota at 116% in both 2022 and 2023.",
-      "Built a territory performance tracker across 30+ healthcare institutions, expanding regional coverage by 25%.",
-      "Led the national launch of Prulevity (Prucalopride), prioritizing high-potential accounts through account and territory analysis to capture 40% market share within 12 months.",
-      "Implemented a client satisfaction scoring system, lifting customer retention scores by 20%."
+      "Reached 116% of annual quota in 2022 and 2023 by directing a 40-person field force and reallocating effort using MRep performance data.",
+      "Captured 40% market share within 12 months through Prulevity launch performance, by prioritizing high-potential accounts through targeting analysis."
     ]
   },
   {
@@ -311,13 +321,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Feb 2018 - Feb 2021",
     duration: "3 YEARS",
     company: "CCL Pharmaceuticals | Karachi, Pakistan",
-    role: "Sales Manager - Speciality Therapeutics",
+    role: "Sales Manager",
     badges: ["+450% Turnaround", "SKU Dashboards", "12-Person Team"],
     bullets: [
-      "Delivered a 450% revenue turnaround in the Hepatology segment in Year 1 by diagnosing an underperforming territory through dashboard reporting, then expanding HCP coverage and call quality; led a 12-person team across Sindh and Baluchistan.",
-      "Sustained 175% and 150% year-over-year growth in Gastroenterology in Years 2 and 3 through ongoing territory performance tracking.",
-      "Designed a monthly SKU-level performance dashboard across four cities, cutting issue-detection time by two weeks.",
-      "Delivered monthly Best Practices in Sales & Service (BPSS) training, upskilling 12 representatives in consultative selling, CRM/call-reporting data usage, and sales-vs-target tracking."
+      "Delivered 450% Hepatology growth in Year 1 across Sindh and Baluchistan by diagnosing weak territories through dashboard reporting and leading a 12-person team.",
+      "Cut issue-detection time by two weeks through monthly SKU performance across four cities, by designing a dashboard that sustained 175% and 150% year-over-year Gastroenterology growth."
     ]
   },
   {
@@ -325,11 +333,11 @@ export const EXPERIENCES: ExperienceItem[] = [
     period: "Jan 2013 - Feb 2018",
     duration: "5 YEARS",
     company: "Getz Pharma | Karachi, Pakistan",
-    role: "Area Sales Manager - Key Institutional Accounts",
+    role: "Area Sales Manager",
     badges: ["Premier Hospitals", "Govt Tenders", "+30% Productivity"],
     bullets: [
-      "Led 5 Territory Managers across premier institutions (Aga Khan University Hospital, NICVD, JPMC), growing market share by 20% through account and tender data analysis.",
-      "Secured multi-year government hospital tenders through quarterly territory data analysis; lifted team productivity 30% with weekly KPI reviews and structured coaching."
+      "Grew market share 20% through premier institution performance, by leading 5 Territory Managers through account and tender data analysis.",
+      "Lifted team productivity 30% through KPI review outcomes, by securing multi-year government hospital tenders and coaching through quarterly territory data analysis."
     ]
   }
 ];
@@ -347,9 +355,9 @@ export const SKILL_PILLARS: SkillPillar[] = [
       "Power Query (M Language)",
       "SQL (Complex Joins & CTEs)",
       "R (Tidyverse & ggplot2)",
-      "Tableau Desktop",
-      "Advanced Excel (Power Pivot)",
-      "Predictive Modeling"
+      "Advanced Excel (PivotTables, KPI)",
+      "AI-Assisted Analytics Workflows",
+      "Variance & Root-Cause Analysis"
     ],
     masteryLabel: "ANALYTICS MASTERY DEPTH",
     masteryValue: "95% • PRODUCTION READY",
@@ -387,11 +395,11 @@ export const SKILL_PILLARS: SkillPillar[] = [
       "Sales Forecasting & Quotas",
       "Territory Design & Coverage Planning",
       "MRep CRM & SFA Governance",
-      "P&L / Budget Oversight",
-      "KOL & HCP Engagement",
-      "Incentive Compensation Design",
-      "Institutional Tender Bidding",
-      "Supply Chain Velocity"
+      "ASC 606 Revenue Recognition",
+      "Workforce & PTO Analytics",
+      "Payroll Controls & Reconciliation",
+      "Customer Targeting & Segmentation",
+      "Cross-Functional Leadership (40+)"
     ],
     masteryLabel: "COMMERCIAL LEADERSHIP",
     masteryValue: "98% • 15+ YEARS COMMERCIAL LEADERSHIP",
@@ -418,7 +426,7 @@ export const EDUCATION: EducationItem[] = [
     degree: "Google Data Analytics Professional Certificate",
     institution: "Google • Coursera Verified Credential",
     description: "Comprehensive 8-course rigorous program covering full data lifecycles: analytical question formulation, SQL relational data querying, R programming, data transformation, and presentation to business stakeholders.",
-    footerLeft: "R • SQL • TABLEAU",
+    footerLeft: "SQL • R • DATA VIZ",
     footerRight: "CERTIFIED",
     iconType: "cert",
     badgeColor: "#10b981",

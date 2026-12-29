@@ -22,6 +22,7 @@ import { PERSONAL_INFO } from '../data/portfolioData';
 import { ThemeMode } from '../types';
 import { recordCtaClick } from '../utils/analyticsTracker';
 import { getSocialLinks, SocialLinks } from '../utils/socialsManager';
+import { handleResumeDownloadClick } from '../utils/resumeDownload';
 
 interface NavbarProps {
   avatarUrl: string;
@@ -163,7 +164,10 @@ export default function Navbar({
             <a
               href="/Ranjeet_Kumar_Rajani_Resume.pdf"
               download="Ranjeet_Kumar_Rajani_Resume.pdf"
-              onClick={() => recordCtaClick('resume', 'Direct PDF Download (Navbar Desktop)')}
+              onClick={(e) => {
+                recordCtaClick('resume', 'Direct PDF Download (Navbar Desktop)');
+                handleResumeDownloadClick(e);
+              }}
               id="header-download-resume-btn"
               className="hidden md:inline-flex items-center gap-1.5 px-3 py-1.5 rounded text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] transition-colors cursor-pointer shadow-sm"
               title="Download official resume PDF"
@@ -383,9 +387,10 @@ export default function Navbar({
             <a
               href="/Ranjeet_Kumar_Rajani_Resume.pdf"
               download="Ranjeet_Kumar_Rajani_Resume.pdf"
-              onClick={() => {
+              onClick={(e) => {
                 setMobileMenuOpen(false);
                 recordCtaClick('resume', 'Direct PDF Download (Navbar Mobile)');
+                handleResumeDownloadClick(e);
               }}
               className="w-full py-2 text-xs font-semibold text-white bg-[#2563eb] rounded flex items-center justify-center gap-2 cursor-pointer shadow-md"
             >

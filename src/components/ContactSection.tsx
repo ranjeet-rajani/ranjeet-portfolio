@@ -4,6 +4,7 @@ import QRCode from 'qrcode';
 import { PERSONAL_INFO } from '../data/portfolioData';
 import { recordCtaClick } from '../utils/analyticsTracker';
 import { getSocialLinks, SocialLinks } from '../utils/socialsManager';
+import { handleResumeDownloadClick } from '../utils/resumeDownload';
 
 interface ContactSectionProps {
   avatarUrl?: string;
@@ -297,7 +298,16 @@ export default function ContactSection({
                 <a
                   href="/Ranjeet_Kumar_Rajani_Resume.pdf"
                   download="Ranjeet_Kumar_Rajani_Resume.pdf"
-                  onClick={() => recordCtaClick('resume', 'Direct PDF Download (Contact)')}
+                  onClick={(e) => {
+                    recordCtaClick('resume', 'Direct PDF Download (Contact)');
+                    handleResumeDownloadClick(e, (ok) => {
+                      if (ok) {
+                        onShowToast('Resume PDF downloaded!');
+                      } else {
+                        onShowToast('Could not download PDF. Please try Preview / Print.');
+                      }
+                    });
+                  }}
                   className="px-3 py-2.5 text-xs font-semibold text-white bg-[#2563eb] hover:bg-[#1d4ed8] rounded flex items-center justify-center gap-1.5 transition-all shadow-sm cursor-pointer"
                 >
                   <Download className="w-3.5 h-3.5" />
@@ -427,7 +437,7 @@ export default function ContactSection({
                       {PERSONAL_INFO.name}
                     </h4>
                     <p className="text-[11px] text-[#7bd0ff]">
-                      Commercial & Sales Analytics
+                      Business & Data Analytics | Commercial Analytics
                     </p>
                   </div>
                   <span className="font-mono text-[10px] text-[#4edea3] bg-[#00a572]/15 border border-[#00a572]/30 px-2 py-0.5 rounded font-semibold">
